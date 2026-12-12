@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first digit has denominator equal to the base, and the digit values can include zero and the largest valid digit.",
+      "clause": "digit-valuation",
+      "conclusion": "The resulting real sum is the same number to which the requested irrationality exponent is applied.",
+      "definitions": "The value uses the natural value of each digit divided by the base raised to its zero-based index plus one.",
+      "dependencies": "The real series converges by comparison with the geometric series whose numerator is the largest digit.",
+      "hypotheses": "The target supplies the lower bound on the base and the finite digit type enforces the source digit range.",
+      "nonvacuity": "The alternating zero and one directive supplies a standard word in the digit type for every permitted base.",
+      "quantifiers": "Every integer base at least two and every one-sided infinite word of its digits are quantified by the final target.",
+      "scope_and_credit": "The valuation is Peltomäki’s Definition Seven dot Two. The strict-bound question uses this valuation for all legal bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word closes to itself, and a word that is already a palindrome is also its own shortest extension.",
+      "clause": "right-palindromic-closure",
+      "conclusion": "The chosen palindrome is the shortest right palindromic extension used in the definition of the central words.",
+      "definitions": "A candidate is a palindrome extending the word as a prefix. Natural minimization chooses the least candidate length.",
+      "dependencies": "At a fixed length, a palindromic extension of minimal length is determined by the input prefix and its reflected suffix, since the minimum is at most twice the input length.",
+      "hypotheses": "The input word and its reverse concatenate to a palindromic extension, so the minimization has a witness.",
+      "nonvacuity": "A palindrome occurs among the candidates for every input, including the empty list and a one-letter list.",
+      "quantifiers": "The closure operates on any finite word of digits, including the finite words used in the central recursion.",
+      "scope_and_credit": "Section Three on pages four and five supplies the definition of this closure and its position in the construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first digit is read after one step. This index shift agrees with the paper’s convention of numbering its empty central word one.",
+      "clause": "central-word-limit",
+      "conclusion": "The digit at zero-based index n read from the central word after n plus one steps is stable in all later central words.",
+      "definitions": "The empty central word has Lean index zero. Each next central word appends the next directive digit and takes the shortest palindromic extension.",
+      "dependencies": "The closure prefix lemma makes the central sequence nested, and the induction on lengths makes every read well-defined.",
+      "hypotheses": "The prefix property carries each central word into the next, and appending a digit increases its length by at least one at each step.",
+      "nonvacuity": "Every directive produces a letter at each output index, since enough closure steps produce a list long enough to read it.",
+      "quantifiers": "The construction acts on any infinite directive and reads the resulting one-sided standard word at every natural index.",
+      "scope_and_credit": "Section Three on pages four and five defines the standard episturmian word as the limit of these central words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty factor occurs in every word. Any other factor is compared over its entire finite length at one start.",
+      "clause": "finite-factor-language",
+      "conclusion": "The hypothesis includes every word with the specified factor language, including standard and nonstandard representatives.",
+      "definitions": "One common natural start and consecutive indices characterize finite contiguous factors of the one-sided stream.",
+      "dependencies": "The predicate uses positions in finite lists and unbounded natural starts in the input and standard streams.",
+      "hypotheses": "The final target requires equality between the factor languages of the tested word and the associated standard word.",
+      "nonvacuity": "The constructed standard word itself witnesses the language equality by reflexivity for every regular directive.",
+      "quantifiers": "Membership ranges over every finite digit list, with a witness starting position and a check at every position in that list.",
+      "scope_and_credit": "Section Three on printed page five defines an episturmian word with a given directive by equality of its language with the standard word’s language.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive run lengths make the run starts unbounded. The last and first letters of a cycle differ, so runs stay maximal across the wrap.",
+      "clause": "regular-directive-runs",
+      "conclusion": "The witness equations give an infinite decomposition into maximal constant runs, with the letters repeating the cycle of distinct digits.",
+      "definitions": "Run starts are cumulative sums of lengths, and the run digit is the entry with index given by the run number modulo the cycle length.",
+      "dependencies": "The paper’s runs give the Lean witnesses by shifting to zero-based indices. Conversely the witness intervals cover the directive by positive cumulative lengths.",
+      "hypotheses": "Every run length is positive, the cycle length is at least two, and the cycle map is injective.",
+      "nonvacuity": "Two distinct digits with every run length equal to one give a regular directive for every legal base.",
+      "quantifiers": "There exist a cycle length, a map of its positions to digits and an infinite sequence of run lengths. Every position in every run is constrained.",
+      "scope_and_credit": "Equation Two and Definition Three dot Four identify the runs and the regular class. The first question ranges over that whole class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a fixed denominator the strict bound restricts the integer numerator to a bounded interval. Bounded denominators thus yield only finitely many distinct approximants.",
+      "clause": "irrationality-exponent",
+      "conclusion": "The supremum of qualifying exponents is above two exactly when a qualifying exponent above two exists, including the case of infinite supremum.",
+      "definitions": "A positive denominator and coprimality with the absolute numerator give the unique reduced positive-denominator representation.",
+      "dependencies": "The equivalence uses the order property of the supremum and the finiteness of reduced approximants with any common finite denominator bound.",
+      "hypotheses": "The approximation uses a real exponent on the positive denominator and a strict error inequality, as in Definition Seven dot One.",
+      "nonvacuity": "Unbounded reduced denominators ensure infinitely many distinct rationals. The quantifiers allow the rational to change with the threshold.",
+      "quantifiers": "A single real exponent above two must work for every natural denominator threshold, with the numerator and denominator chosen beyond that threshold.",
+      "scope_and_credit": "Definition Seven dot One defines the irrationality exponent of a real number. The target expresses its strict threshold without introducing a separate exponent value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The regular class includes period two and periods above two with eventually one or two as run lengths, and the statement allows an infinite exponent.",
+      "clause": "question-eight-dot-seven-first-part",
+      "conclusion": "The frozen proposition is the affirmative answer to the first question. It asserts that each associated number has irrationality exponent strictly greater than two.",
+      "definitions": "The target combines the digit valuation, regular directive, and factor-language definitions with the strict irrationality exponent predicate.",
+      "dependencies": "Theorem Seven dot Four gives the period-two and large limit superior cases. The complete target obligation still includes the other regular cases.",
+      "hypotheses": "The lower bound on the base and membership in the regular episturmian class are the antecedents of the asserted bound.",
+      "nonvacuity": "Unit runs alternating zero and one give a regular directive over each legal base, and its standard word meets the language hypothesis.",
+      "quantifiers": "Every permitted base and every digit stream are universal, and the regular directive witnessing membership can depend on that stream.",
+      "scope_and_credit": "Jarkko Peltomäki poses this as the first sentence of Question Eight dot Seven on printed page forty-six. The second sentence separately asks about all aperiodic episturmian words.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "67c6b308dab5b6f72c997da2bac6ffc55b564b99c35c4b6d54a51f7879a3f3f8",
+  "repository": "lean4human/L4H-20261212-002024-7714-RegularEpisturmianIrrationalityExponentAboveTwo",
+  "reviewer_operation": "site-review-Oe9-LhGkgYDZ5xIEVKKQ2lTTij6IU4s9KLqhz3xoyxs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses account for the digit alphabet and valuation, the shortest right palindromic closure, the central-word limit, equality of finite factor languages, and the regularity of the directive. They also match Definition Seven dot One and the affirmative strict bound quantified in the first sentence of Question Eight dot Seven. The exact printed source locates the broader aperiodic question in the following separate sentence. No base, word or run-length restriction from the partial theorems is imposed on the frozen target.",
+  "source_digest": "a85dcac403ea0a543c6efda793a8e0418e60be0ff42f79402448c3853709695d",
+  "target_id": "proposition"
+}
