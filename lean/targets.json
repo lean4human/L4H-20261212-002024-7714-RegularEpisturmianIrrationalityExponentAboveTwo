@@ -24,6 +24,30 @@
           "value": "此问检验仅凭指令词的规则性，是否就能推出无理性指数严格大于二。肯定答案将确立适用于所有规则上斯图姆词的严格下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Base two, cycle length two, unit runs, and the empty factor are all included. Injectivity bounds cycle length by the base, and unbounded distinct reduced denominators capture the strict predicate even when the supremum is infinite.",
+        "correspondence": {
+          "conclusion": "The affirmative answer asserts the strict bound for all such words and bases, with arbitrarily large reduced denominators for one real exponent greater than two for each number.",
+          "correspondence": "The target shifts the indexing by one, represents digits by a finite type, constructs the shortest right palindromic closure and encodes infinitely many distinct reduced approximants by unbounded denominators.",
+          "definitions": "The statement uses the base expansion of Definition Seven dot Two, the right palindromic limit and factor-language definition of Section Three, the regular runs of Definition Three dot Four and the irrationality exponent of Definition Seven dot One.",
+          "hypotheses": "The base is an integer at least two. The word has the factor language of a standard word whose directive has positive runs with letters cycling through at least two distinct digits.",
+          "reviewer": "site-review-Oe9-LhGkgYDZ5xIEVKKQ2lTTij6IU4s9KLqhz3xoyxs",
+          "scope": "Peltomäki’s first question concerns the regular class. The following sentence is the separately posed extension to all aperiodic episturmian words.",
+          "source_statement": "The first sentence of Question Eight dot Seven in Peltomäki’s third arXiv version asks whether the irrationality exponent is greater than two for every regular episturmian digit word."
+        },
+        "dependencies": "The Lean file imports Mathlib and defines the problem’s constructions. The source relies on Sections Three and Seven for definitions and gives partial results in Theorems Seven dot Four and Seven dot Five.",
+        "domains": "Bases, stream positions, run lengths and denominators are natural numbers, digits belong to the finite type at the given base, and approximation numerators and exponents are integers and reals respectively.",
+        "evidence": {
+          "audit_sha256": "077a1044ee4325ec390810994f155576c07cb5303e2ff66159ef16e9253c5b4f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "67c6b308dab5b6f72c997da2bac6ffc55b564b99c35c4b6d54a51f7879a3f3f8"
+        },
+        "nonvacuity": "At every base at least two the alternating zero and one directive has a two-digit cycle and unit runs. The resulting standard word has its own finite factor language and meets the target hypothesis.",
+        "preparer": "site-publication-bf9d47e2438fa05c0b8a096854a0f7aaae6df75c",
+        "reviewer": "site-review-Oe9-LhGkgYDZ5xIEVKKQ2lTTij6IU4s9KLqhz3xoyxs",
+        "source_sha256": "a85dcac403ea0a543c6efda793a8e0418e60be0ff42f79402448c3853709695d",
+        "target_digest": "725da0127b6b680f8c04e3054d65865e3a4d084d594921503bce3b15b9d1e8b9"
+      },
       "source": {
         "authors": [
           "Jarkko Peltomäki"
@@ -34,7 +58,7 @@
         "revision": "bf9d47e2438fa05c0b8a096854a0f7aaae6df75c",
         "sha256": "a85dcac403ea0a543c6efda793a8e0418e60be0ff42f79402448c3853709695d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "725da0127b6b680f8c04e3054d65865e3a4d084d594921503bce3b15b9d1e8b9"
     }
   }

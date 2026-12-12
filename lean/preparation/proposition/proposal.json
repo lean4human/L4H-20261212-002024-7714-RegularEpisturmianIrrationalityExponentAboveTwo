@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer base $b\\ge 2$ and a one-sided infinite digit word $t=t_1t_2\\cdots$ with $t_k\\in\\{0,1,\\ldots,b-1\\}$, define\n$$\\xi_{t,b}=\\sum_{k\\ge 1}\\frac{t_k}{b^k}.$$",
+      "id": "digit-valuation",
+      "lean_fragment": "noncomputable def peltomakiBaseValue {b : Nat} (t : Nat → Fin b) : ℝ :=\n  tsum (fun n : Nat => ((t n).val : ℝ) / (b : ℝ) ^ (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite word $w$, let $w^{(+)}$ be the shortest palindrome with prefix $w$. Given an infinite directive word $\\Delta=y_1y_2\\cdots$ on the digit alphabet, set $u_1=\\varepsilon$ and $u_{k+1}=(u_k y_k)^{(+)}$. The limit of the words $u_k$ is the standard episturmian word $c_\\Delta$. The word $t$ is episturmian with directive word $\\Delta$ if $t$ and $c_\\Delta$ have the same set of finite contiguous factors.",
+      "id": "right-palindromic-closure",
+      "lean_fragment": "private theorem peltomakiPalindromeExtensionExists {b : Nat} (w : List (Fin b)) :\n    ∃ n : Nat, ∃ p : List (Fin b), w <+: p ∧ List.Palindrome p ∧ p.length = n := by\n  exact ⟨_, w ++ w.reverse, List.prefix_append _ _, List.Palindrome.append_reverse w, rfl⟩\n\n/-- The shortest palindrome having the given word as a prefix. -/\nnoncomputable def peltomakiPalClosure {b : Nat} (w : List (Fin b)) : List (Fin b) := by\n  classical\n  exact Classical.choose (Nat.find_spec (peltomakiPalindromeExtensionExists w))\n\nprivate theorem peltomakiPalClosurePrefix {b : Nat} (w : List (Fin b)) :\n    w <+: peltomakiPalClosure w := by\n  classical\n  exact (Classical.choose_spec (Nat.find_spec (peltomakiPalindromeExtensionExists w))).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite word $w$, let $w^{(+)}$ be the shortest palindrome with prefix $w$. Given an infinite directive word $\\Delta=y_1y_2\\cdots$ on the digit alphabet, set $u_1=\\varepsilon$ and $u_{k+1}=(u_k y_k)^{(+)}$. The limit of the words $u_k$ is the standard episturmian word $c_\\Delta$. The word $t$ is episturmian with directive word $\\Delta$ if $t$ and $c_\\Delta$ have the same set of finite contiguous factors.",
+      "id": "central-word-limit",
+      "lean_fragment": "noncomputable def peltomakiCentral {b : Nat} (delta : Nat → Fin b) : Nat → List (Fin b)\n  | 0 => []\n  | k + 1 => peltomakiPalClosure (peltomakiCentral delta k ++ [delta k])\n\nprivate theorem peltomakiCentralLength {b : Nat} (delta : Nat → Fin b) (k : Nat) :\n    k ≤ (peltomakiCentral delta k).length := by\n  induction k with\n  | zero => simp [peltomakiCentral]\n  | succ k ih =>\n      have hlen := (peltomakiPalClosurePrefix (peltomakiCentral delta k ++ [delta k])).length_le\n      simp only [List.length_append, List.length_singleton] at hlen\n      change k + 1 ≤ (peltomakiPalClosure (peltomakiCentral delta k ++ [delta k])).length\n      omega\n\n/-- The limit of the central words, using zero-based digit indices. -/\nnoncomputable def peltomakiStandardWord {b : Nat} (delta : Nat → Fin b) (n : Nat) : Fin b :=\n  (peltomakiCentral delta (n + 1)).get\n    ⟨n, by\n      have h := peltomakiCentralLength delta (n + 1)\n      omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite word $w$, let $w^{(+)}$ be the shortest palindrome with prefix $w$. Given an infinite directive word $\\Delta=y_1y_2\\cdots$ on the digit alphabet, set $u_1=\\varepsilon$ and $u_{k+1}=(u_k y_k)^{(+)}$. The limit of the words $u_k$ is the standard episturmian word $c_\\Delta$. The word $t$ is episturmian with directive word $\\Delta$ if $t$ and $c_\\Delta$ have the same set of finite contiguous factors.",
+      "id": "finite-factor-language",
+      "lean_fragment": "def peltomakiLanguage {b : Nat} (t : Nat → Fin b) : Set (List (Fin b)) :=\n  {w | ∃ i, ∀ j : Fin w.length, w.get j = t (i + j.val)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$ in maximal constant runs, with $a_k\\ge 1$. The word $t$ is regular if its directive word has such a decomposition and\n$$x_1x_2\\cdots=(x_1\\cdots x_d)^\\omega$$\nfor some $d\\ge 2$ with $x_1,\\ldots,x_d$ pairwise distinct. Here the superscript $\\omega$ denotes infinite repetition.",
+      "id": "regular-directive-runs",
+      "lean_fragment": "def peltomakiRunStart (runLength : Nat → Nat) : Nat → Nat\n  | 0 => 0\n  | k + 1 => peltomakiRunStart runLength k + runLength k\n\n/-- The successive maximal runs of equal digits follow a cycle of distinct digits. -/\ndef peltomakiRegularDirective {b : Nat} (delta : Nat → Fin b) : Prop :=\n  ∃ (d : Nat) (hd : 2 ≤ d) (cycle : Fin d → Fin b) (runLength : Nat → Nat),\n    Function.Injective cycle ∧\n    (∀ k, 0 < runLength k) ∧\n    ∀ k j : Nat, j < runLength k →\n      delta (peltomakiRunStart runLength k + j) = cycle ⟨k % d, Nat.mod_lt k (by omega)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The irrationality exponent $\\mu(\\xi)$ is the supremum, allowing $+\\infty$, of the real $\\rho$ for which\n$$\\left|\\xi-\\frac pq\\right|<\\frac{1}{q^\\rho}$$\nhas infinitely many distinct rational solutions $p/q$, taken in lowest terms with $q>0$.",
+      "id": "irrationality-exponent",
+      "lean_fragment": "def peltomakiIrrationalityAboveTwo (x : ℝ) : Prop :=\n  ∃ ρ : ℝ, 2 < ρ ∧\n    ∀ Q : Nat, ∃ (p : Int) (q : Nat),\n      Q ≤ q ∧ 0 < q ∧ Nat.Coprime p.natAbs q ∧\n      |x - (p : ℝ) / (q : ℝ)| < 1 / (q : ℝ) ^ ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer base $b\\ge 2$ and every regular episturmian word $t$ over its digit alphabet,\n$$\\mu(\\xi_{t,b})>2\\,?$$",
+      "id": "question-eight-dot-seven-first-part",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (b : Nat) (t : Nat → Fin b), 2 ≤ b →\n    (∃ delta : Nat → Fin b,\n      peltomakiRegularDirective delta ∧\n      peltomakiLanguage t = peltomakiLanguage (peltomakiStandardWord delta)) →\n    peltomakiIrrationalityAboveTwo (peltomakiBaseValue t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bf9d47e2438fa05c0b8a096854a0f7aaae6df75c",
+  "reading": {
+    "en": {
+      "contribution": "The proposition ranges over every integer base of at least two and every word with the same factor language as a standard word whose directive has positive runs on a cycle of at least two pairwise distinct digits.",
+      "credit": "Jarkko Peltomäki posed both questions. Theorem Seven dot Four gives the strict bound for period two or run lengths with limit superior at least three. It credits Adamczewski with the previously obtained period two case. Theorem Seven dot Five gives the Liouville criterion, with the period two case due to Komatsu. Proposition Seven dot Six cites Bugeaud and Kim for equality of the two exponents in the Sturmian case.",
+      "motivation": "Peltomäki asks whether regularity of the directive word forces the irrationality exponent of the associated digit expansion to exceed two.",
+      "statement": "For an integer base $b\\ge 2$ and a one-sided infinite digit word $t=t_1t_2\\cdots$ with $t_k\\in\\{0,1,\\ldots,b-1\\}$, define\n$$\\xi_{t,b}=\\sum_{k\\ge 1}\\frac{t_k}{b^k}.$$\n\nFor a finite word $w$, let $w^{(+)}$ be the shortest palindrome with prefix $w$. Given an infinite directive word $\\Delta=y_1y_2\\cdots$ on the digit alphabet, set $u_1=\\varepsilon$ and $u_{k+1}=(u_k y_k)^{(+)}$. The limit of the words $u_k$ is the standard episturmian word $c_\\Delta$. The word $t$ is episturmian with directive word $\\Delta$ if $t$ and $c_\\Delta$ have the same set of finite contiguous factors.\n\nWrite $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$ in maximal constant runs, with $a_k\\ge 1$. The word $t$ is regular if its directive word has such a decomposition and\n$$x_1x_2\\cdots=(x_1\\cdots x_d)^\\omega$$\nfor some $d\\ge 2$ with $x_1,\\ldots,x_d$ pairwise distinct. Here the superscript $\\omega$ denotes infinite repetition.\n\nThe irrationality exponent $\\mu(\\xi)$ is the supremum, allowing $+\\infty$, of the real $\\rho$ for which\n$$\\left|\\xi-\\frac pq\\right|<\\frac{1}{q^\\rho}$$\nhas infinitely many distinct rational solutions $p/q$, taken in lowest terms with $q>0$.\n\nIs it true that for every integer base $b\\ge 2$ and every regular episturmian word $t$ over its digit alphabet,\n$$\\mu(\\xi_{t,b})>2\\,?$$",
+      "title": "Does every regular episturmian digit word give an irrationality exponent greater than two?"
+    },
+    "zh": {
+      "contribution": "命题涵盖每个至少为二的整数底数，以及与相应标准词具有相同有限连续因子集合的每个词。指令词各段长度为任意正整数，段字母按至少两个两两不同的数位循环。",
+      "credit": "Jarkko Peltomäki 提出这两问。定理七点四给出周期为二或段长上极限至少为三时的严格下界，并注明周期为二的情形已有 Adamczewski 的结果。定理七点五给出刘维尔数判据，其中周期为二的情形由 Komatsu 先证。命题七点六引用 Bugeaud 和 Kim 关于斯图姆词的两个指数相等的结果。",
+      "motivation": "Peltomäki 问，仅凭指令词的规则性，能否推出数位展开所得实数的无理性指数严格大于二。",
+      "statement": "设 $b\\ge 2$ 为整数进位制的底数，$t=t_1t_2\\cdots$ 为单侧无限数位词，其中 $t_k\\in\\{0,1,\\ldots,b-1\\}$。定义\n$$\\xi_{t,b}=\\sum_{k\\ge 1}\\frac{t_k}{b^k}.$$\n\n对有限词 $w$，以 $w^{(+)}$ 表示以 $w$ 为前缀的最短回文。给定同一数位字母表上的无限指令词 $\\Delta=y_1y_2\\cdots$，令 $u_1=\\varepsilon$，$u_{k+1}=(u_k y_k)^{(+)}$。这些词 $u_k$ 的极限是标准上斯图姆词 $c_\\Delta$。若 $t$ 与 $c_\\Delta$ 有相同的有限连续因子集合，就称 $t$ 是指令词为 $\\Delta$ 的上斯图姆词。\n\n把指令词按极大的同字母连续段写成 $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$，其中 $a_k\\ge 1$。若指令词有这样的分解，且\n$$x_1x_2\\cdots=(x_1\\cdots x_d)^\\omega$$\n对某个 $d\\ge 2$ 成立，其中 $x_1,\\ldots,x_d$ 两两不同，则称 $t$ 为规则上斯图姆词。上标 $\\omega$ 表示无限重复。\n\n无理性指数 $\\mu(\\xi)$ 定义为使下式有无穷多个不同的有理数解 $p/q$ 的所有实数 $\\rho$ 的上确界，允许取值 $+\\infty$。\n$$\\left|\\xi-\\frac pq\\right|<\\frac{1}{q^\\rho}.$$\n这里 $p/q$ 用分母 $q>0$ 的既约分数表示。\n\n对于每个整数底数 $b\\ge 2$ 及其数位字母表上的每个规则上斯图姆词 $t$，是否都有\n$$\\mu(\\xi_{t,b})>2\\,?$$",
+      "title": "规则上斯图姆词给出的实数，其无理性指数总是严格大于二吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-002024-7714-RegularEpisturmianIrrationalityExponentAboveTwo",
+  "review_scope": {
+    "boundary_cases": "Base two, cycle length two, unit runs, and the empty factor are all included. Injectivity bounds cycle length by the base, and unbounded distinct reduced denominators capture the strict predicate even when the supremum is infinite.",
+    "correspondence": {
+      "conclusion": "The affirmative answer asserts the strict bound for all such words and bases, with arbitrarily large reduced denominators for one real exponent greater than two for each number.",
+      "correspondence": "The target shifts the indexing by one, represents digits by a finite type, constructs the shortest right palindromic closure and encodes infinitely many distinct reduced approximants by unbounded denominators.",
+      "definitions": "The statement uses the base expansion of Definition Seven dot Two, the right palindromic limit and factor-language definition of Section Three, the regular runs of Definition Three dot Four and the irrationality exponent of Definition Seven dot One.",
+      "hypotheses": "The base is an integer at least two. The word has the factor language of a standard word whose directive has positive runs with letters cycling through at least two distinct digits.",
+      "reviewer": "site-review-Oe9-LhGkgYDZ5xIEVKKQ2lTTij6IU4s9KLqhz3xoyxs",
+      "scope": "Peltomäki’s first question concerns the regular class. The following sentence is the separately posed extension to all aperiodic episturmian words.",
+      "source_statement": "The first sentence of Question Eight dot Seven in Peltomäki’s third arXiv version asks whether the irrationality exponent is greater than two for every regular episturmian digit word."
+    },
+    "dependencies": "The Lean file imports Mathlib and defines the problem’s constructions. The source relies on Sections Three and Seven for definitions and gives partial results in Theorems Seven dot Four and Seven dot Five.",
+    "domains": "Bases, stream positions, run lengths and denominators are natural numbers, digits belong to the finite type at the given base, and approximation numerators and exponents are integers and reals respectively.",
+    "nonvacuity": "At every base at least two the alternating zero and one directive has a two-digit cycle and unit runs. The resulting standard word has its own finite factor language and meets the target hypothesis.",
+    "preparer": "site-publication-bf9d47e2438fa05c0b8a096854a0f7aaae6df75c",
+    "reviewer": "site-review-Oe9-LhGkgYDZ5xIEVKKQ2lTTij6IU4s9KLqhz3xoyxs",
+    "source_sha256": "a85dcac403ea0a543c6efda793a8e0418e60be0ff42f79402448c3853709695d",
+    "target_digest": "725da0127b6b680f8c04e3054d65865e3a4d084d594921503bce3b15b9d1e8b9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarkko Peltomäki"
+    ],
+    "locator": "Section Eight, Question Eight dot Seven, first question, printed page forty-six.",
+    "path": "README.md",
+    "prior_credit": "Peltomäki proves the strict bound for period two and for partial quotients with limit superior at least three in Theorem Seven dot Four. Theorem Seven dot Five gives the Liouville criterion for regular episturmian words. Proposition Seven dot Six credits Bugeaud and Kim with equality of the irrationality and Diophantine exponents for Sturmian words.\n\nPeltomäki 在定理七点四中证明了周期为二或部分商上极限至少为三时的严格下界。定理七点五给出了规则上斯图姆词所对应实数的刘维尔数判据。命题七点六引用 Bugeaud 和 Kim 的结果，斯图姆词情形下无理性指数等于丢番图指数。",
+    "revision": "bf9d47e2438fa05c0b8a096854a0f7aaae6df75c",
+    "sha256": "a85dcac403ea0a543c6efda793a8e0418e60be0ff42f79402448c3853709695d"
+  },
+  "source_digest": "a85dcac403ea0a543c6efda793a8e0418e60be0ff42f79402448c3853709695d",
+  "sources": {
+    "README.md": {
+      "sha256": "a85dcac403ea0a543c6efda793a8e0418e60be0ff42f79402448c3853709695d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate theorem peltomakiPalindromeExtensionExists {b : Nat} (w : List (Fin b)) :\n    ∃ n : Nat, ∃ p : List (Fin b), w <+: p ∧ List.Palindrome p ∧ p.length = n := by\n  exact ⟨_, w ++ w.reverse, List.prefix_append _ _, List.Palindrome.append_reverse w, rfl⟩\n\n/-- The shortest palindrome having the given word as a prefix. -/\nnoncomputable def peltomakiPalClosure {b : Nat} (w : List (Fin b)) : List (Fin b) := by\n  classical\n  exact Classical.choose (Nat.find_spec (peltomakiPalindromeExtensionExists w))\n\nprivate theorem peltomakiPalClosurePrefix {b : Nat} (w : List (Fin b)) :\n    w <+: peltomakiPalClosure w := by\n  classical\n  exact (Classical.choose_spec (Nat.find_spec (peltomakiPalindromeExtensionExists w))).1\n\n/-- The central words obtained by successive right palindromic closures. -/\nnoncomputable def peltomakiCentral {b : Nat} (delta : Nat → Fin b) : Nat → List (Fin b)\n  | 0 => []\n  | k + 1 => peltomakiPalClosure (peltomakiCentral delta k ++ [delta k])\n\nprivate theorem peltomakiCentralLength {b : Nat} (delta : Nat → Fin b) (k : Nat) :\n    k ≤ (peltomakiCentral delta k).length := by\n  induction k with\n  | zero => simp [peltomakiCentral]\n  | succ k ih =>\n      have hlen := (peltomakiPalClosurePrefix (peltomakiCentral delta k ++ [delta k])).length_le\n      simp only [List.length_append, List.length_singleton] at hlen\n      change k + 1 ≤ (peltomakiPalClosure (peltomakiCentral delta k ++ [delta k])).length\n      omega\n\n/-- The limit of the central words, using zero-based digit indices. -/\nnoncomputable def peltomakiStandardWord {b : Nat} (delta : Nat → Fin b) (n : Nat) : Fin b :=\n  (peltomakiCentral delta (n + 1)).get\n    ⟨n, by\n      have h := peltomakiCentralLength delta (n + 1)\n      omega⟩\n\n/-- The language of finite contiguous factors of an infinite word. -/\ndef peltomakiLanguage {b : Nat} (t : Nat → Fin b) : Set (List (Fin b)) :=\n  {w | ∃ i, ∀ j : Fin w.length, w.get j = t (i + j.val)}\n\n/-- The starting position of a run is the sum of the preceding run lengths. -/\ndef peltomakiRunStart (runLength : Nat → Nat) : Nat → Nat\n  | 0 => 0\n  | k + 1 => peltomakiRunStart runLength k + runLength k\n\n/-- The successive maximal runs of equal digits follow a cycle of distinct digits. -/\ndef peltomakiRegularDirective {b : Nat} (delta : Nat → Fin b) : Prop :=\n  ∃ (d : Nat) (hd : 2 ≤ d) (cycle : Fin d → Fin b) (runLength : Nat → Nat),\n    Function.Injective cycle ∧\n    (∀ k, 0 < runLength k) ∧\n    ∀ k j : Nat, j < runLength k →\n      delta (peltomakiRunStart runLength k + j) = cycle ⟨k % d, Nat.mod_lt k (by omega)⟩\n\n/-- The real number with digits t in base b after the radix point. -/\nnoncomputable def peltomakiBaseValue {b : Nat} (t : Nat → Fin b) : ℝ :=\n  tsum (fun n : Nat => ((t n).val : ℝ) / (b : ℝ) ^ (n + 1))\n\n/-- An exponent above two admits reduced rational approximants of unbounded denominator. -/\ndef peltomakiIrrationalityAboveTwo (x : ℝ) : Prop :=\n  ∃ ρ : ℝ, 2 < ρ ∧\n    ∀ Q : Nat, ∃ (p : Int) (q : Nat),\n      Q ≤ q ∧ 0 < q ∧ Nat.Coprime p.natAbs q ∧\n      |x - (p : ℝ) / (q : ℝ)| < 1 / (q : ℝ) ^ ρ\n\n/-- The affirmative proposition of the first question in Question Eight dot Seven. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (b : Nat) (t : Nat → Fin b), 2 ≤ b →\n    (∃ delta : Nat → Fin b,\n      peltomakiRegularDirective delta ∧\n      peltomakiLanguage t = peltomakiLanguage (peltomakiStandardWord delta)) →\n    peltomakiIrrationalityAboveTwo (peltomakiBaseValue t)\n",
+    "state": "preparing",
+    "target_digest": "725da0127b6b680f8c04e3054d65865e3a4d084d594921503bce3b15b9d1e8b9"
+  },
+  "target_id": "proposition"
+}
