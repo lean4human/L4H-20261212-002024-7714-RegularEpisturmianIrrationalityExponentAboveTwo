@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-002024-7714-RegularEpisturmianIrrationalityExponentAboveTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer base $b\\ge 2$ and a one-sided infinite digit word $t=t_1t_2\\cdots$ with $t_k\\in\\{0,1,\\ldots,b-1\\}$, define\n$$\\xi_{t,b}=\\sum_{k\\ge 1}\\frac{t_k}{b^k}.$$\n\nFor a finite word $w$, let $w^{(+)}$ be the shortest palindrome with prefix $w$. Given an infinite directive word $\\Delta=y_1y_2\\cdots$ on the digit alphabet, set $u_1=\\varepsilon$ and $u_{k+1}=(u_k y_k)^{(+)}$. The limit of the words $u_k$ is the standard episturmian word $c_\\Delta$. The word $t$ is episturmian with directive word $\\Delta$ if $t$ and $c_\\Delta$ have the same set of finite contiguous factors.\n\nWrite $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$ in maximal constant runs, with $a_k\\ge 1$. The word $t$ is regular if its directive word has such a decomposition and\n$$x_1x_2\\cdots=(x_1\\cdots x_d)^\\omega$$\nfor some $d\\ge 2$ with $x_1,\\ldots,x_d$ pairwise distinct. Here the superscript $\\omega$ denotes infinite repetition.\n\nThe irrationality exponent $\\mu(\\xi)$ is the supremum, allowing $+\\infty$, of the real $\\rho$ for which\n$$\\left|\\xi-\\frac pq\\right|<\\frac{1}{q^\\rho}$$\nhas infinitely many distinct rational solutions $p/q$, taken in lowest terms with $q>0$.\n\nIs it true that for every integer base $b\\ge 2$ and every regular episturmian word $t$ over its digit alphabet,\n$$\\mu(\\xi_{t,b})>2\\,?$$",
+          "title": "Does every regular episturmian digit word give an irrationality exponent greater than two?",
+          "value": "A resolution determines whether the regularity of the directive word alone forces a strict improvement over the irrationality exponent of two. A positive answer would give a strict lower bound across the whole regular class."
+        },
+        "zh": {
+          "statement": "设 $b\\ge 2$ 为整数进位制的底数，$t=t_1t_2\\cdots$ 为单侧无限数位词，其中 $t_k\\in\\{0,1,\\ldots,b-1\\}$。定义\n$$\\xi_{t,b}=\\sum_{k\\ge 1}\\frac{t_k}{b^k}.$$\n\n对有限词 $w$，以 $w^{(+)}$ 表示以 $w$ 为前缀的最短回文。给定同一数位字母表上的无限指令词 $\\Delta=y_1y_2\\cdots$，令 $u_1=\\varepsilon$，$u_{k+1}=(u_k y_k)^{(+)}$。这些词 $u_k$ 的极限是标准上斯图姆词 $c_\\Delta$。若 $t$ 与 $c_\\Delta$ 有相同的有限连续因子集合，就称 $t$ 是指令词为 $\\Delta$ 的上斯图姆词。\n\n把指令词按极大的同字母连续段写成 $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$，其中 $a_k\\ge 1$。若指令词有这样的分解，且\n$$x_1x_2\\cdots=(x_1\\cdots x_d)^\\omega$$\n对某个 $d\\ge 2$ 成立，其中 $x_1,\\ldots,x_d$ 两两不同，则称 $t$ 为规则上斯图姆词。上标 $\\omega$ 表示无限重复。\n\n无理性指数 $\\mu(\\xi)$ 定义为使下式有无穷多个不同的有理数解 $p/q$ 的所有实数 $\\rho$ 的上确界，允许取值 $+\\infty$。\n$$\\left|\\xi-\\frac pq\\right|<\\frac{1}{q^\\rho}.$$\n这里 $p/q$ 用分母 $q>0$ 的既约分数表示。\n\n对于每个整数底数 $b\\ge 2$ 及其数位字母表上的每个规则上斯图姆词 $t$，是否都有\n$$\\mu(\\xi_{t,b})>2\\,?$$",
+          "title": "规则上斯图姆词给出的实数，其无理性指数总是严格大于二吗？",
+          "value": "此问检验仅凭指令词的规则性，是否就能推出无理性指数严格大于二。肯定答案将确立适用于所有规则上斯图姆词的严格下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarkko Peltomäki"
+        ],
+        "locator": "Section Eight, Question Eight dot Seven, first question, printed page forty-six.",
+        "path": "README.md",
+        "prior_credit": "Peltomäki proves the strict bound for period two and for partial quotients with limit superior at least three in Theorem Seven dot Four. Theorem Seven dot Five gives the Liouville criterion for regular episturmian words. Proposition Seven dot Six credits Bugeaud and Kim with equality of the irrationality and Diophantine exponents for Sturmian words.\n\nPeltomäki 在定理七点四中证明了周期为二或部分商上极限至少为三时的严格下界。定理七点五给出了规则上斯图姆词所对应实数的刘维尔数判据。命题七点六引用 Bugeaud 和 Kim 的结果，斯图姆词情形下无理性指数等于丢番图指数。",
+        "revision": "bf9d47e2438fa05c0b8a096854a0f7aaae6df75c",
+        "sha256": "a85dcac403ea0a543c6efda793a8e0418e60be0ff42f79402448c3853709695d"
+      },
+      "state": "preparing",
+      "target_digest": "725da0127b6b680f8c04e3054d65865e3a4d084d594921503bce3b15b9d1e8b9"
+    }
+  }
 }
